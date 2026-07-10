@@ -1,0 +1,170 @@
+@baseUrl = http://localhost:3000
+@token = paste_token_here
+
+### Health check
+GET {{baseUrl}}/
+
+### Register user
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+Origin: http://localhost:5173
+
+{
+  "name": "Ann Narynska",
+  "email": "ann@example.com",
+  "password": "password123"
+}
+
+### Login user
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+Origin: http://localhost:5173
+
+{
+  "email": "ann@example.com",
+  "password": "password123"
+}
+
+### Rate limiting test 1
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"email":"ann@example.com","password":"wrongpass"}
+
+### Rate limiting test 2
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"email":"ann@example.com","password":"wrongpass"}
+
+### Rate limiting test 3
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"email":"ann@example.com","password":"wrongpass"}
+
+### Rate limiting test 4
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"email":"ann@example.com","password":"wrongpass"}
+
+### Rate limiting test 5
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"email":"ann@example.com","password":"wrongpass"}
+
+### Rate limiting test 6
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"email":"ann@example.com","password":"wrongpass"}
+
+### Rate limiting test 7
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"email":"ann@example.com","password":"wrongpass"}
+
+### Rate limiting test 8
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"email":"ann@example.com","password":"wrongpass"}
+
+### Rate limiting test 9
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"email":"ann@example.com","password":"wrongpass"}
+
+### Rate limiting test 10
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"email":"ann@example.com","password":"wrongpass"}
+
+### Rate limiting test 11 - should return 429
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"email":"ann@example.com","password":"wrongpass"}
+
+### Create announcement without photo
+POST {{baseUrl}}/announcements
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="title"
+
+Продам велосипед
+--WebAppBoundary
+Content-Disposition: form-data; name="description"
+
+Trek у відмінному стані
+--WebAppBoundary
+Content-Disposition: form-data; name="price"
+
+8500
+--WebAppBoundary
+Content-Disposition: form-data; name="category"
+
+sale
+--WebAppBoundary
+Content-Disposition: form-data; name="contactInfo"
+
+veloman@gmail.com
+--WebAppBoundary--
+
+### Create announcement with photo
+POST {{baseUrl}}/announcements
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="title"
+
+Продам велосипед з фото
+--WebAppBoundary
+Content-Disposition: form-data; name="description"
+
+Trek у відмінному стані, фото додається через multipart/form-data
+--WebAppBoundary
+Content-Disposition: form-data; name="price"
+
+8500
+--WebAppBoundary
+Content-Disposition: form-data; name="category"
+
+sale
+--WebAppBoundary
+Content-Disposition: form-data; name="contactInfo"
+
+veloman@gmail.com
+--WebAppBoundary
+Content-Disposition: form-data; name="photo"; filename="sample.png"
+Content-Type: image/png
+
+< ./test-files/sample.png
+--WebAppBoundary--
+
+### Update announcement with photo
+PATCH {{baseUrl}}/announcements/1
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="price"
+
+7900
+--WebAppBoundary
+Content-Disposition: form-data; name="photo"; filename="sample.png"
+Content-Type: image/png
+
+< ./test-files/sample.png
+--WebAppBoundary--
+
+### Get announcements
+GET {{baseUrl}}/announcements?page=1&limit=10&category=sale
